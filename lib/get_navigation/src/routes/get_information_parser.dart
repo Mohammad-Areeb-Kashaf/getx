@@ -10,6 +10,7 @@ class GetInformationParser extends RouteInformationParser<RouteDecoder> {
   }
 
   final String initialRoute;
+  bool _hasParsedInitialRoute = false;
 
   GetInformationParser({
     required this.initialRoute,
@@ -22,12 +23,9 @@ class GetInformationParser extends RouteInformationParser<RouteDecoder> {
   ) {
     final uri = routeInformation.uri;
     var location = uri.toString();
-    if (location == '/') {
-      //check if there is a corresponding page
-      //if not, relocate to initialRoute
-      if (!(Get.rootController.rootDelegate)
-          .registeredRoutes
-          .any((element) => element.name == '/')) {
+    if (!_hasParsedInitialRoute) {
+      _hasParsedInitialRoute = true;
+      if (location == '/' || location.isEmpty) {
         location = initialRoute;
       }
     } else if (location.isEmpty) {
